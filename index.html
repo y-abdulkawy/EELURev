@@ -9,15 +9,15 @@
   body {
     background: linear-gradient(135deg, #0f172a, #1e3a8a);
     color: #e2e8f0; min-height: 100vh; margin: 0; padding: 20px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
   }
   .card {
-    background: #1e293b; border-radius: 16px; padding: 32px;
-    max-width: 900px; width: 100%;
+    background: #1e293b; border-radius: 16px; padding: 28px;
+    max-width: 980px; width: 100%;
     box-shadow: 0 10px 40px rgba(0,0,0,.4);
   }
-  h1 { color: #38bdf8; margin-top: 0; font-size: 1.6rem; text-align: center; }
-  .sub { color: #94a3b8; text-align: center; margin-bottom: 24px; font-size: 1rem; }
+  h1 { color: #38bdf8; margin-top: 0; font-size: 1.5rem; text-align: center; }
+  .sub { color: #94a3b8; text-align: center; margin-bottom: 22px; font-size: 1rem; }
   .section { margin-bottom: 20px; }
   .section h3 { color: #38bdf8; font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; }
   input[type="number"] {
@@ -43,55 +43,69 @@
   .btn.secondary { background: #334155; color: #e2e8f0; }
   .btn.secondary:hover { background: #475569; }
 
-  .progress { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+  .progress { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
   .progress-bar { height: 100%; background: #38bdf8; width: 0%; transition: width .3s; }
 
-  .q-header {
-    display: flex; justify-content: space-between; align-items: center;
-    color: #94a3b8; font-size: 1rem; margin-bottom: 14px; gap: 8px;
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    color: #94a3b8; font-size: .98rem; margin-bottom: 14px; gap: 8px;
   }
-  .num-badge {
-    display: inline-block; background: #0c4a6e; color: #38bdf8;
-    padding: 4px 12px; border-radius: 8px; font-size: .95rem; font-weight: bold;
-    white-space: nowrap;
-  }
-
-  .question {
-    font-size: 1.35rem; font-weight: 600; line-height: 1.65;
-    color: #f1f5f9; margin-bottom: 22px;
-    padding: 18px; background: #0f172a; border-radius: 12px;
-    border-right: 4px solid #38bdf8;
+  .page-header .left { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    background: #0c4a6e; color: #38bdf8; padding: 4px 12px;
+    border-radius: 8px; font-size: .85rem; font-weight: bold; white-space: nowrap;
   }
 
-  .options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 10px;
+  /* بطاقة السؤال */
+  .q-card {
+    background: #0f172a; border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 16px; border: 2px solid #334155;
+  }
+  .q-card.answered { border-color: #475569; }
+  .q-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .q-num {
+    background: #0c4a6e; color: #38bdf8; padding: 2px 10px;
+    border-radius: 8px; font-weight: bold; font-size: .85rem;
+  }
+  .q-status { font-size: .85rem; font-weight: bold; }
+  .q-text {
+    font-size: 1.25rem; font-weight: 600; line-height: 1.55;
+    color: #f1f5f9; margin-bottom: 14px;
+    padding-right: 10px; border-right: 4px solid #38bdf8;
+  }
+  .q-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   }
   .option {
-    padding: 18px 16px; background: #334155; border: 2px solid #475569;
-    border-radius: 12px; cursor: pointer; transition: .2s;
-    font-size: 1.1rem; line-height: 1.5; min-height: 70px;
+    padding: 13px 14px; background: #334155; border: 2px solid #475569;
+    border-radius: 10px; cursor: pointer; transition: .2s;
+    font-size: 1.02rem; line-height: 1.45; min-height: 54px;
     display: flex; align-items: center; gap: 10px; text-align: right;
   }
-  .option:hover { background: #475569; border-color: #38bdf8; transform: translateY(-2px); }
+  .option:hover { background: #475569; border-color: #38bdf8; }
   .option .opt-index {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 30px; height: 30px; min-width: 30px;
+    width: 28px; height: 28px; min-width: 28px;
     background: #0f172a; color: #38bdf8;
-    border-radius: 50%; font-weight: bold; font-size: .95rem;
+    border-radius: 50%; font-weight: bold; font-size: .88rem;
   }
+  .option .opt-text { text-transform: capitalize; }
   .option.correct { background: #065f46; border-color: #10b981; color: #fff; }
   .option.correct .opt-index { background: #10b981; color: #fff; }
   .option.wrong { background: #7f1d1d; border-color: #ef4444; color: #fff; }
   .option.wrong .opt-index { background: #ef4444; color: #fff; }
 
   .feedback {
-    margin-top: 16px; padding: 16px; border-radius: 10px;
-    background: #334155; font-size: 1.05rem; display: none;
+    margin-top: 12px; padding: 10px 14px; border-radius: 8px;
+    background: #334155; font-size: .98rem; display: none;
   }
   .feedback.show { display: block; }
+
+  /* شريط التنقل بين الصفحات */
+  .nav-bar {
+    display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .nav-bar .btn { flex: 1; min-width: 130px; margin-top: 0; }
 
   .stats-grid {
     display: grid; grid-template-columns: repeat(3, 1fr);
@@ -116,6 +130,7 @@
   .err { color: #ef4444; text-align: center; margin-top: 10px; min-height: 20px; font-size: .95rem; }
   .hint { color: #64748b; font-size: .9rem; margin-top: 8px; }
 
+  /* أزرار تكبير الخط */
   .font-toolbar {
     position: fixed; top: 12px; left: 12px;
     display: flex; gap: 6px; z-index: 1000;
@@ -135,12 +150,12 @@
   }
 
   @media (max-width: 640px) {
-    .card { padding: 22px; }
-    .question { font-size: 1.15rem; padding: 14px; }
-    .options { grid-template-columns: 1fr; }
-    .option { font-size: 1rem; padding: 16px 14px; min-height: 60px; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
     body { padding-top: 70px; }
+    .card { padding: 18px; }
+    .q-text { font-size: 1.08rem; }
+    .q-options { grid-template-columns: 1fr; }
+    .option { font-size: .98rem; padding: 12px; min-height: 50px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -156,15 +171,20 @@
 <div class="card" id="app">جاري التحميل...</div>
 
 <script>
-// ⚠️ ضع رابط الـ Web App URL بتاع EELU هنا
+// ═══════════════════════════════════════════════════
+// رابط الـ Web App URL بتاع EELU (محدث)
+// ═══════════════════════════════════════════════════
 const API_URL = 'https://script.google.com/macros/s/AKfycbzj0VenC2Pz37dMvXPhPFzgkpT4w92w97A3UjCUNjRKVayT_aTb5GzR6hDgot0ZzVI3/exec';
+
+// عدد الأسئلة المعروضة في كل صفحة
+const PAGE_SIZE = 10;
 
 let bankInfo = null;
 let quizQuestions = [];
 let quizState = [];
-let current = 0;
+let viewList = [];
+let currentPage = 0;
 let score = 0;
-let answered = false;
 let reviewMode = false;
 
 // ═══ تكبير الخط ═══
@@ -188,6 +208,7 @@ function resetFont() { fontIndex = 1; applyFont(); }
   applyFont();
 })();
 
+// ═══ تحميل بيانات البنك ═══
 async function loadBankInfo() {
   const res = await fetch(API_URL);
   if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -206,12 +227,12 @@ async function fetchQuestions(mode, params) {
   return data.questions || [];
 }
 
+// ═══ شاشة الإعداد ═══
 function renderSetup() {
   const { total, min, max } = bankInfo;
-
   document.getElementById('app').innerHTML = `
     <h1>📝 EELU Quiz</h1>
-    <p class="sub">البنك يحتوي على <strong>${total}</strong> سؤال (من ${min} إلى ${max})</p>
+    <p class="sub">البنك يحتوي على <strong>${total}</strong> سؤال (من ${min} إلى ${max}) — يتم عرض ${PAGE_SIZE} أسئلة في كل صفحة</p>
 
     <div class="radio-group">
       <div class="radio-btn active" id="modeRandom" onclick="setMode('random')">🎲 اختيار عشوائي</div>
@@ -251,6 +272,7 @@ function setMode(mode) {
   document.getElementById('err').textContent = '';
 }
 
+// ═══ بدء الكويز ═══
 async function startQuiz() {
   const err = document.getElementById('err');
   err.textContent = '';
@@ -279,77 +301,122 @@ async function startQuiz() {
       err.textContent = 'لا توجد أسئلة في هذا النطاق';
       btn.disabled = false; btn.textContent = 'بدء الكويز ▶️'; return;
     }
-    quizState = quizQuestions.map(() => ({ answered: false, correct: false, picked: null }));
-    current = 0; score = 0; reviewMode = false;
-    renderQuestion();
+    quizState = quizQuestions.map(() => ({
+      answered: false, correct: false, picked: null,
+      correctIndex: null, correctText: ''
+    }));
+    viewList = quizQuestions.map((_, i) => i);
+    currentPage = 0;
+    score = 0;
+    reviewMode = false;
+    renderPage();
   } catch (e) {
     err.textContent = 'فشل التحميل: ' + e.message;
     btn.disabled = false; btn.textContent = 'بدء الكويز ▶️';
   }
 }
 
-function renderQuestion() {
-  if (current >= quizQuestions.length) return endQuiz();
-  answered = false;
-  const q = quizQuestions[current];
-  const answeredCount = quizState.filter(s => s.answered).length;
-  const skippedRemaining = quizQuestions.length - answeredCount;
-  const pct = Math.round((answeredCount / quizQuestions.length) * 100);
+// ═══ عرض صفحة (10 أسئلة) ═══
+function renderPage() {
+  const totalPages = Math.max(1, Math.ceil(viewList.length / PAGE_SIZE));
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+  if (currentPage < 0) currentPage = 0;
 
-  const headerLeft = reviewMode
-    ? `<span>🔁 وضع المراجعة — متبقي <strong>${skippedRemaining}</strong></span>`
-    : `<span>السؤال ${current + 1} من ${quizQuestions.length}</span>`;
+  const start = currentPage * PAGE_SIZE;
+  const pageIdx = viewList.slice(start, start + PAGE_SIZE);
+  const total = quizQuestions.length;
+  const answeredCount = quizState.filter(s => s.answered).length;
+  const pct = Math.round((answeredCount / total) * 100);
+
+  const firstNum = start + 1;
+  const lastNum = start + pageIdx.length;
+
+  const cardsHtml = pageIdx.map(gi => renderCard(gi)).join('');
+
+  const prevDisabled = currentPage === 0 ? 'disabled' : '';
+  const isLast = currentPage === totalPages - 1;
+  const nextLabel = isLast ? '📊 عرض الإحصائيات' : 'الصفحة التالية →';
+  const nextAction = isLast ? 'endQuiz(true)' : 'nextPage()';
 
   document.getElementById('app').innerHTML = `
-    <div class="q-header">
-      ${headerLeft}
-      <span class="num-badge">#${q.num}</span>
+    <div class="page-header">
+      <div class="left">
+        <span>${reviewMode ? '🔁 وضع المراجعة' : '📄 الصفحة ' + (currentPage + 1) + ' من ' + totalPages}</span>
+        <span class="pill">سؤال ${firstNum}–${lastNum} من ${viewList.length}</span>
+      </div>
+      <span class="pill" id="answeredInfo">✅ ${answeredCount} / ${total}</span>
     </div>
-    <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
-    <div class="question">${esc(q.question)}</div>
-    <div class="options">
-      ${q.choices.map(c => `
-        <div class="option" data-index="${c.index}">
-          <span class="opt-index">${c.index}</span>
-          <span class="opt-text">${esc(c.text)}</span>
-        </div>
-      `).join('')}
+    <div class="progress"><div class="progress-bar" id="progressBar" style="width:${pct}%"></div></div>
+
+    ${cardsHtml}
+
+    <div class="nav-bar">
+      <button class="btn secondary" ${prevDisabled} onclick="prevPage()">→ الصفحة السابقة</button>
+      <button class="btn" onclick="${nextAction}">${nextLabel}</button>
     </div>
-    <div class="feedback" id="fb"></div>
-    <button class="btn" id="nextBtn" disabled>التالي →</button>
-    <button class="btn secondary"
-      onclick="${reviewMode ? 'endQuiz()' : `if(confirm('إنهاء الكويز؟')) endQuiz()`}">
-      ${reviewMode ? '📊 عرض الإحصائيات' : 'إنهاء الكويز'}
-    </button>
+    ${!reviewMode ? `
+      <div class="nav-bar">
+        <button class="btn secondary" onclick="if(confirm('إنهاء الكويز وعرض الإحصائيات؟')) endQuiz(false)">إنهاء الكويز</button>
+      </div>` : ''}
   `;
 
-  document.querySelectorAll('.option').forEach(el => el.onclick = () => checkAnswer(el, q));
+  // ربط أحداث الخيارات
+  pageIdx.forEach(gi => {
+    const card = document.getElementById('qcard-' + gi);
+    if (!card) return;
+    card.querySelectorAll('.option').forEach(el => {
+      el.addEventListener('click', () => {
+        if (quizState[gi].answered) return;
+        const picked = parseInt(el.dataset.index);
+        answerQuestion(gi, picked, card);
+      });
+    });
+  });
 
-  document.getElementById('nextBtn').onclick = () => {
-    if (reviewMode) {
-      let next = -1;
-      for (let i = current + 1; i < quizQuestions.length; i++) {
-        if (!quizState[i].answered) { next = i; break; }
-      }
-      if (next === -1) {
-        for (let i = 0; i < current; i++) {
-          if (!quizState[i].answered) { next = i; break; }
-        }
-      }
-      if (next === -1) { reviewMode = false; endQuiz(); return; }
-      current = next; renderQuestion(); return;
-    }
-    current++;
-    renderQuestion();
-  };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function checkAnswer(el, q) {
-  if (answered) return;
-  answered = true;
-  const picked = parseInt(el.dataset.index);
+function renderCard(gi) {
+  const q = quizQuestions[gi];
+  const st = quizState[gi];
+  const answered = st.answered;
 
-  document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'none');
+  const optsHtml = q.choices.map(c => {
+    let cls = 'option';
+    if (answered) {
+      if (c.index === st.correctIndex) cls += ' correct';
+      else if (c.index === st.picked) cls += ' wrong';
+    }
+    return `
+      <div class="${cls}" data-index="${c.index}" ${answered ? 'style="pointer-events:none"' : ''}>
+        <span class="opt-index">${c.index}</span>
+        <span class="opt-text">${esc(c.text)}</span>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="q-card ${answered ? 'answered' : ''}" id="qcard-${gi}" data-qi="${gi}">
+      <div class="q-card-head">
+        <span class="q-num">#${q.num}</span>
+        ${answered ? `<span class="q-status">${st.correct ? '✅ صحيحة' : '❌ خاطئة'}</span>` : ''}
+      </div>
+      <div class="q-text">${esc(q.question)}</div>
+      <div class="q-options">${optsHtml}</div>
+      <div class="feedback ${answered ? 'show' : ''}" id="fb-${gi}">
+        ${answered ? (st.correct ? '✅ صحيح!' : `❌ الإجابة الصحيحة: (${st.correctIndex}) ${esc(st.correctText)}`) : ''}
+      </div>
+    </div>
+  `;
+}
+
+// ═══ الإجابة والتحقق من السيرفر ═══
+async function answerQuestion(gi, picked, cardEl) {
+  const st = quizState[gi];
+  if (st.answered) return;
+
+  const q = quizQuestions[gi];
+  const opts = cardEl.querySelectorAll('.option');
+  opts.forEach(o => o.style.pointerEvents = 'none');
 
   try {
     const res = await fetch(API_URL, {
@@ -359,34 +426,62 @@ async function checkAnswer(el, q) {
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || 'فشل التحقق');
 
-    const correctIndex = data.correctIndex;
-    const correctText = data.correctText || q.choices[correctIndex - 1].text;
+    st.answered = true;
+    st.correct = data.correct;
+    st.picked = picked;
+    st.correctIndex = data.correctIndex;
+    st.correctText = data.correctText || q.choices[data.correctIndex - 1].text;
 
     if (data.correct) score += q.mark || 1;
-    quizState[current].answered = true;
-    quizState[current].correct = data.correct;
-    quizState[current].picked = picked;
 
-    document.querySelectorAll('.option').forEach(o => {
+    opts.forEach(o => {
       const i = parseInt(o.dataset.index);
-      if (i === correctIndex) o.classList.add('correct');
+      if (i === data.correctIndex) o.classList.add('correct');
       else if (i === picked) o.classList.add('wrong');
     });
 
-    const fb = document.getElementById('fb');
+    const fb = document.getElementById('fb-' + gi);
     fb.textContent = data.correct
       ? '✅ صحيح!'
-      : `❌ الإجابة الصحيحة: (${correctIndex}) ${correctText}`;
+      : `❌ الإجابة الصحيحة: (${data.correctIndex}) ${st.correctText}`;
     fb.classList.add('show');
-    document.getElementById('nextBtn').disabled = false;
+    cardEl.classList.add('answered');
+
+    const head = cardEl.querySelector('.q-card-head');
+    const stat = document.createElement('span');
+    stat.className = 'q-status';
+    stat.textContent = data.correct ? '✅ صحيحة' : '❌ خاطئة';
+    head.appendChild(stat);
+
+    updateProgress();
 
   } catch (e) {
-    document.querySelectorAll('.option').forEach(o => o.style.pointerEvents = 'auto');
-    answered = false;
-    alert('فشل الاتصال: ' + e.message);
+    opts.forEach(o => o.style.pointerEvents = 'auto');
+    alert('فشل الاتصال بالسيرفر: ' + e.message);
   }
 }
 
+function updateProgress() {
+  const total = quizQuestions.length;
+  const answeredCount = quizState.filter(s => s.answered).length;
+  const pct = Math.round((answeredCount / total) * 100);
+  const bar = document.getElementById('progressBar');
+  const info = document.getElementById('answeredInfo');
+  if (bar) bar.style.width = pct + '%';
+  if (info) info.textContent = `✅ ${answeredCount} / ${total}`;
+}
+
+function prevPage() {
+  if (currentPage > 0) { currentPage--; renderPage(); }
+}
+
+function nextPage() {
+  const totalPages = Math.max(1, Math.ceil(viewList.length / PAGE_SIZE));
+  if (currentPage < totalPages - 1) { currentPage++; renderPage(); }
+  else endQuiz(true);
+}
+
+// ═══ الإحصائيات ═══
 function endQuiz() {
   const total = quizQuestions.length;
   const answeredCount = quizState.filter(s => s.answered).length;
@@ -421,14 +516,16 @@ function endQuiz() {
       <div class="success-notice">✅ أجبت على جميع الأسئلة!</div>`}
     <button class="btn secondary" onclick="renderSetup()">🔄 كويز جديد</button>
   `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function returnToSkipped() {
-  const first = quizState.findIndex(s => !s.answered);
-  if (first === -1) return;
+  const skippedIdx = quizQuestions.map((_, i) => i).filter(i => !quizState[i].answered);
+  if (!skippedIdx.length) return;
   reviewMode = true;
-  current = first;
-  renderQuestion();
+  viewList = skippedIdx;
+  currentPage = 0;
+  renderPage();
 }
 
 function esc(s) {
@@ -436,10 +533,11 @@ function esc(s) {
     ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
+// ═══ تشغيل ═══
 (async function init() {
   try {
     bankInfo = await loadBankInfo();
-    console.log(`✅ ${bankInfo.total} سؤال`);
+    console.log(`✅ ${bankInfo.total} سؤال — ${PAGE_SIZE} لكل صفحة`);
     renderSetup();
   } catch (e) {
     document.getElementById('app').innerHTML =
