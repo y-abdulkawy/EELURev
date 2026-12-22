@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,7 +56,7 @@
     border-radius: 8px; font-size: .85rem; font-weight: bold; white-space: nowrap;
   }
 
-  /* بطاقة السؤال */
+  /* Question Card */
   .q-card {
     background: #0f172a; border-radius: 12px; padding: 16px 18px;
     margin-bottom: 16px; border: 2px solid #334155;
@@ -71,7 +71,8 @@
   .q-text {
     font-size: 1.25rem; font-weight: 600; line-height: 1.55;
     color: #f1f5f9; margin-bottom: 14px;
-    padding-right: 10px; border-right: 4px solid #38bdf8;
+    padding-left: 10px; border-left: 4px solid #38bdf8;
+    text-align: left;
   }
   .q-options {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -80,7 +81,7 @@
     padding: 13px 14px; background: #334155; border: 2px solid #475569;
     border-radius: 10px; cursor: pointer; transition: .2s;
     font-size: 1.02rem; line-height: 1.45; min-height: 54px;
-    display: flex; align-items: center; gap: 10px; text-align: right;
+    display: flex; align-items: center; gap: 10px; text-align: left;
   }
   .option:hover { background: #475569; border-color: #38bdf8; }
   .option .opt-index {
@@ -98,10 +99,11 @@
   .feedback {
     margin-top: 12px; padding: 10px 14px; border-radius: 8px;
     background: #334155; font-size: .98rem; display: none;
+    text-align: left;
   }
   .feedback.show { display: block; }
 
-  /* شريط التنقل بين الصفحات */
+  /* Pagination Bar */
   .nav-bar {
     display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;
   }
@@ -130,7 +132,7 @@
   .err { color: #ef4444; text-align: center; margin-top: 10px; min-height: 20px; font-size: .95rem; }
   .hint { color: #64748b; font-size: .9rem; margin-top: 8px; }
 
-  /* أزرار تكبير الخط */
+  /* Font Size Toolbar */
   .font-toolbar {
     position: fixed; top: 12px; left: 12px;
     display: flex; gap: 6px; z-index: 1000;
@@ -162,21 +164,21 @@
 <body>
 
 <div class="font-toolbar">
-  <button onclick="changeFont(-1)" title="تصغير" style="font-size:.85rem">A</button>
-  <button onclick="resetFont()" title="افتراضي" style="font-size:1rem">A</button>
-  <button onclick="changeFont(1)" title="تكبير" style="font-size:1.25rem">A</button>
+  <button onclick="changeFont(-1)" title="Smaller" style="font-size:.85rem">A</button>
+  <button onclick="resetFont()" title="Default" style="font-size:1rem">A</button>
+  <button onclick="changeFont(1)" title="Larger" style="font-size:1.25rem">A</button>
   <span class="font-level" id="fontLevel">100%</span>
 </div>
 
-<div class="card" id="app">جاري التحميل...</div>
+<div class="card" id="app">Loading...</div>
 
 <script>
 // ═══════════════════════════════════════════════════
-// رابط الـ Web App URL بتاع EELU (محدث)
+// EELU Web App URL
 // ═══════════════════════════════════════════════════
 const API_URL = 'https://script.google.com/macros/s/AKfycbzj0VenC2Pz37dMvXPhPFzgkpT4w92w97A3UjCUNjRKVayT_aTb5GzR6hDgot0ZzVI3/exec';
 
-// عدد الأسئلة المعروضة في كل صفحة
+// Questions per page
 const PAGE_SIZE = 10;
 
 let bankInfo = null;
@@ -187,7 +189,7 @@ let currentPage = 0;
 let score = 0;
 let reviewMode = false;
 
-// ═══ تكبير الخط ═══
+// ═══ Font Size Control ═══
 const FONT_STEPS = [0.85, 1, 1.15, 1.3, 1.45, 1.6];
 let fontIndex = 1;
 function applyFont() {
@@ -208,13 +210,13 @@ function resetFont() { fontIndex = 1; applyFont(); }
   applyFont();
 })();
 
-// ═══ تحميل بيانات البنك ═══
+// ═══ Load Bank Info ═══
 async function loadBankInfo() {
   const res = await fetch(API_URL);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
-  if (!data.ok) throw new Error(data.error || 'خطأ');
-  if (!data.total) throw new Error('البنك فارغ');
+  if (!data.ok) throw new Error(data.error || 'Error');
+  if (!data.total) throw new Error('Question bank is empty');
   return data;
 }
 
@@ -223,44 +225,44 @@ async function fetchQuestions(mode, params) {
   const res = await fetch(API_URL + '?' + qs);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
-  if (!data.ok) throw new Error(data.error || 'خطأ');
+  if (!data.ok) throw new Error(data.error || 'Error');
   return data.questions || [];
 }
 
-// ═══ شاشة الإعداد ═══
+// ═══ Setup Screen ═══
 function renderSetup() {
   const { total, min, max } = bankInfo;
   document.getElementById('app').innerHTML = `
     <h1>📝 EELU Quiz</h1>
-    <p class="sub">البنك يحتوي على <strong>${total}</strong> سؤال (من ${min} إلى ${max}) — يتم عرض ${PAGE_SIZE} أسئلة في كل صفحة</p>
+    <p class="sub">Question bank has <strong>${total}</strong> questions (from ${min} to ${max}) — displaying ${PAGE_SIZE} questions per page</p>
 
     <div class="radio-group">
-      <div class="radio-btn active" id="modeRandom" onclick="setMode('random')">🎲 اختيار عشوائي</div>
-      <div class="radio-btn" id="modeRange" onclick="setMode('range')">📏 نطاق محدد</div>
+      <div class="radio-btn active" id="modeRandom" onclick="setMode('random')">🎲 Random Selection</div>
+      <div class="radio-btn" id="modeRange" onclick="setMode('range')">📏 Specific Range</div>
     </div>
 
     <div id="randomPanel">
       <div class="section">
-        <h3>كم سؤالاً تريد؟</h3>
+        <h3>How many questions?</h3>
         <input type="number" id="countInput" min="1" max="${total}" value="${Math.min(20, total)}">
-        <div class="hint">سيتم خلط الأسئلة عشوائياً</div>
+        <div class="hint">Questions will be shuffled randomly</div>
       </div>
     </div>
 
     <div id="rangePanel" style="display:none">
       <div class="section">
-        <h3>من سؤال</h3>
+        <h3>From question</h3>
         <input type="number" id="fromInput" min="${min}" max="${max}" value="${min}">
       </div>
       <div class="section">
-        <h3>إلى سؤال</h3>
+        <h3>To question</h3>
         <input type="number" id="toInput" min="${min}" max="${max}" value="${max}">
       </div>
-      <div class="hint">مثال: من 23 إلى 33 — نفس الأسئلة ونفس الترتيب</div>
+      <div class="hint">Example: 23 to 33 — exact questions and order</div>
     </div>
 
     <div class="err" id="err"></div>
-    <button class="btn" id="startBtn" onclick="startQuiz()">بدء الكويز ▶️</button>
+    <button class="btn" id="startBtn" onclick="startQuiz()">Start Quiz ▶️</button>
   `;
 }
 
@@ -272,7 +274,7 @@ function setMode(mode) {
   document.getElementById('err').textContent = '';
 }
 
-// ═══ بدء الكويز ═══
+// ═══ Start Quiz ═══
 async function startQuiz() {
   const err = document.getElementById('err');
   err.textContent = '';
@@ -283,23 +285,23 @@ async function startQuiz() {
   if (isRandom) {
     const count = parseInt(document.getElementById('countInput').value);
     if (!count || count < 1 || count > bankInfo.total) {
-      err.textContent = `أدخل رقماً من 1 إلى ${bankInfo.total}`; return;
+      err.textContent = `Enter a number from 1 to ${bankInfo.total}`; return;
     }
     mode = 'random'; params = { count };
   } else {
     const from = parseInt(document.getElementById('fromInput').value);
     const to   = parseInt(document.getElementById('toInput').value);
-    if (!from || !to) { err.textContent = 'أدخل رقمي البداية والنهاية'; return; }
-    if (from > to) { err.textContent = 'رقم البداية يجب أن يكون أصغر من النهاية'; return; }
+    if (!from || !to) { err.textContent = 'Enter start and end numbers'; return; }
+    if (from > to) { err.textContent = 'Start number must be smaller than end number'; return; }
     mode = 'range'; params = { from, to };
   }
 
-  btn.disabled = true; btn.textContent = '⏳ جاري تحميل الأسئلة...';
+  btn.disabled = true; btn.textContent = '⏳ Loading questions...';
   try {
     quizQuestions = await fetchQuestions(mode, params);
     if (!quizQuestions.length) {
-      err.textContent = 'لا توجد أسئلة في هذا النطاق';
-      btn.disabled = false; btn.textContent = 'بدء الكويز ▶️'; return;
+      err.textContent = 'No questions in this range';
+      btn.disabled = false; btn.textContent = 'Start Quiz ▶️'; return;
     }
     quizState = quizQuestions.map(() => ({
       answered: false, correct: false, picked: null,
@@ -311,12 +313,12 @@ async function startQuiz() {
     reviewMode = false;
     renderPage();
   } catch (e) {
-    err.textContent = 'فشل التحميل: ' + e.message;
-    btn.disabled = false; btn.textContent = 'بدء الكويز ▶️';
+    err.textContent = 'Load failed: ' + e.message;
+    btn.disabled = false; btn.textContent = 'Start Quiz ▶️';
   }
 }
 
-// ═══ عرض صفحة (10 أسئلة) ═══
+// ═══ Render Page (10 questions) ═══
 function renderPage() {
   const totalPages = Math.max(1, Math.ceil(viewList.length / PAGE_SIZE));
   if (currentPage >= totalPages) currentPage = totalPages - 1;
@@ -335,14 +337,14 @@ function renderPage() {
 
   const prevDisabled = currentPage === 0 ? 'disabled' : '';
   const isLast = currentPage === totalPages - 1;
-  const nextLabel = isLast ? '📊 عرض الإحصائيات' : 'الصفحة التالية →';
+  const nextLabel = isLast ? '📊 View Statistics' : 'Next Page →';
   const nextAction = isLast ? 'endQuiz(true)' : 'nextPage()';
 
   document.getElementById('app').innerHTML = `
     <div class="page-header">
       <div class="left">
-        <span>${reviewMode ? '🔁 وضع المراجعة' : '📄 الصفحة ' + (currentPage + 1) + ' من ' + totalPages}</span>
-        <span class="pill">سؤال ${firstNum}–${lastNum} من ${viewList.length}</span>
+        <span>${reviewMode ? '🔁 Review Mode' : '📄 Page ' + (currentPage + 1) + ' of ' + totalPages}</span>
+        <span class="pill">Q ${firstNum}–${lastNum} of ${viewList.length}</span>
       </div>
       <span class="pill" id="answeredInfo">✅ ${answeredCount} / ${total}</span>
     </div>
@@ -351,16 +353,15 @@ function renderPage() {
     ${cardsHtml}
 
     <div class="nav-bar">
-      <button class="btn secondary" ${prevDisabled} onclick="prevPage()">→ الصفحة السابقة</button>
+      <button class="btn secondary" ${prevDisabled} onclick="prevPage()">← Previous Page</button>
       <button class="btn" onclick="${nextAction}">${nextLabel}</button>
     </div>
     ${!reviewMode ? `
       <div class="nav-bar">
-        <button class="btn secondary" onclick="if(confirm('إنهاء الكويز وعرض الإحصائيات؟')) endQuiz(false)">إنهاء الكويز</button>
+        <button class="btn secondary" onclick="if(confirm('End quiz and view statistics?')) endQuiz(false)">End Quiz</button>
       </div>` : ''}
   `;
 
-  // ربط أحداث الخيارات
   pageIdx.forEach(gi => {
     const card = document.getElementById('qcard-' + gi);
     if (!card) return;
@@ -398,18 +399,18 @@ function renderCard(gi) {
     <div class="q-card ${answered ? 'answered' : ''}" id="qcard-${gi}" data-qi="${gi}">
       <div class="q-card-head">
         <span class="q-num">#${q.num}</span>
-        ${answered ? `<span class="q-status">${st.correct ? '✅ صحيحة' : '❌ خاطئة'}</span>` : ''}
+        ${answered ? `<span class="q-status">${st.correct ? '✅ Correct' : '❌ Wrong'}</span>` : ''}
       </div>
       <div class="q-text">${esc(q.question)}</div>
       <div class="q-options">${optsHtml}</div>
       <div class="feedback ${answered ? 'show' : ''}" id="fb-${gi}">
-        ${answered ? (st.correct ? '✅ صحيح!' : `❌ الإجابة الصحيحة: (${st.correctIndex}) ${esc(st.correctText)}`) : ''}
+        ${answered ? (st.correct ? '✅ Correct!' : `❌ Correct answer: (${st.correctIndex}) ${esc(st.correctText)}`) : ''}
       </div>
     </div>
   `;
 }
 
-// ═══ الإجابة والتحقق من السيرفر ═══
+// ═══ Answer & Server Verification ═══
 async function answerQuestion(gi, picked, cardEl) {
   const st = quizState[gi];
   if (st.answered) return;
@@ -424,7 +425,7 @@ async function answerQuestion(gi, picked, cardEl) {
       body: JSON.stringify({ action: 'check', num: q.num, picked })
     });
     const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'فشل التحقق');
+    if (!data.ok) throw new Error(data.error || 'Verification failed');
 
     st.answered = true;
     st.correct = data.correct;
@@ -442,22 +443,22 @@ async function answerQuestion(gi, picked, cardEl) {
 
     const fb = document.getElementById('fb-' + gi);
     fb.textContent = data.correct
-      ? '✅ صحيح!'
-      : `❌ الإجابة الصحيحة: (${data.correctIndex}) ${st.correctText}`;
+      ? '✅ Correct!'
+      : `❌ Correct answer: (${data.correctIndex}) ${st.correctText}`;
     fb.classList.add('show');
     cardEl.classList.add('answered');
 
     const head = cardEl.querySelector('.q-card-head');
     const stat = document.createElement('span');
     stat.className = 'q-status';
-    stat.textContent = data.correct ? '✅ صحيحة' : '❌ خاطئة';
+    stat.textContent = data.correct ? '✅ Correct' : '❌ Wrong';
     head.appendChild(stat);
 
     updateProgress();
 
   } catch (e) {
     opts.forEach(o => o.style.pointerEvents = 'auto');
-    alert('فشل الاتصال بالسيرفر: ' + e.message);
+    alert('Server connection failed: ' + e.message);
   }
 }
 
@@ -481,7 +482,7 @@ function nextPage() {
   else endQuiz(true);
 }
 
-// ═══ الإحصائيات ═══
+// ═══ Statistics ═══
 function endQuiz() {
   const total = quizQuestions.length;
   const answeredCount = quizState.filter(s => s.answered).length;
@@ -494,27 +495,27 @@ function endQuiz() {
     (s, q, i) => s + (quizState[i].correct ? (q.mark || 1) : 0), 0
   );
   const pct = totalMarks ? Math.round((earned / totalMarks) * 100) : 0;
-  const msg = pct >= 80 ? '🎉 ممتاز!' : pct >= 60 ? '👍 جيد'
-            : pct >= 40 ? '📖 راجع أكثر' : '📚 حاول مرة أخرى';
+  const msg = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good'
+            : pct >= 40 ? '📖 Needs Review' : '📚 Try Again';
 
   document.getElementById('app').innerHTML = `
-    <h1>📊 إحصائيات الكويز</h1>
+    <h1>📊 Quiz Statistics</h1>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">إجمالي</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:#10b981">${answeredCount}</div><div class="stat-label">مجاب</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:#fbbf24">${skipped}</div><div class="stat-label">متروك</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:#10b981">${correct}</div><div class="stat-label">صحيح</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:#ef4444">${wrong}</div><div class="stat-label">خطأ</div></div>
-      <div class="stat-card"><div class="stat-num">${earned}/${totalMarks}</div><div class="stat-label">الدرجة (${pct}%)</div></div>
+      <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#10b981">${answeredCount}</div><div class="stat-label">Answered</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#fbbf24">${skipped}</div><div class="stat-label">Skipped</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#10b981">${correct}</div><div class="stat-label">Correct</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#ef4444">${wrong}</div><div class="stat-label">Wrong</div></div>
+      <div class="stat-card"><div class="stat-num">${earned}/${totalMarks}</div><div class="stat-label">Score (${pct}%)</div></div>
     </div>
     <div style="text-align:center; font-size:1.2rem; color:#38bdf8; margin:10px 0">${msg}</div>
     ${skipped > 0 ? `
       <div class="skipped-notice">
-        ⚠️ لديك <strong>${skipped}</strong> سؤال متروك.<br>هل تريد الرجوع للإجابة عليها؟
-        <button class="btn" style="margin-top:12px" onclick="returnToSkipped()">↩️ الرجوع للأسئلة المتروكة</button>
+        ⚠️ You have <strong>${skipped}</strong> skipped question(s).<br>Return to answer them?
+        <button class="btn" style="margin-top:12px" onclick="returnToSkipped()">↩️ Return to Skipped Questions</button>
       </div>` : `
-      <div class="success-notice">✅ أجبت على جميع الأسئلة!</div>`}
-    <button class="btn secondary" onclick="renderSetup()">🔄 كويز جديد</button>
+      <div class="success-notice">✅ You answered all questions!</div>`}
+    <button class="btn secondary" onclick="renderSetup()">🔄 New Quiz</button>
   `;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -533,17 +534,17 @@ function esc(s) {
     ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
-// ═══ تشغيل ═══
+// ═══ Init ═══
 (async function init() {
   try {
     bankInfo = await loadBankInfo();
-    console.log(`✅ ${bankInfo.total} سؤال — ${PAGE_SIZE} لكل صفحة`);
+    console.log(`✅ ${bankInfo.total} questions — ${PAGE_SIZE} per page`);
     renderSetup();
   } catch (e) {
     document.getElementById('app').innerHTML =
       `<p class="err">❌ ${esc(e.message)}</p>
        <p class="hint" style="text-align:center">
-         تأكد من نشر Apps Script بـ Anyone<br>ووضع رابط /exec في API_URL
+         Make sure Apps Script is deployed as Anyone<br>and API_URL ends with /exec
        </p>`;
   }
 })();
